@@ -49,6 +49,20 @@ button{touch-action:manipulation}
 #layar.penuh #gulir{position:relative;display:flex;width:100%;height:100%;aspect-ratio:auto;overflow:auto;overscroll-behavior:none}
 #layar.penuh #map{flex:none;margin:auto}
 #layar.penuh #alat{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+/* transisi pembuka bertahap */
+body{transition:background-color .4s ease,color .4s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}}
+@keyframes pudar{from{opacity:0}}
+header{animation:muncul .45s ease-out backwards}
+#layar{animation:pudar .6s ease-out .08s backwards}
+#zoom{animation:muncul .45s ease-out .16s backwards}
+#zoom~section{animation:muncul .45s ease-out .24s backwards}
+#pins{animation:pudar .6s ease-out .3s backwards}
+#c{opacity:0;transition:opacity .7s ease}
+#c.siap{opacity:1}
+#awanImg{opacity:0;transition:opacity 1s ease}
+#awanImg.siap{opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <header><h1 id="h1">Jam Dunia</h1><select id="bahasa" aria-label="Language"></select><div id="mode"><button data-m="0">Otomatis</button><button data-m="1">Light</button><button data-m="2">Dark</button></div><small id="status">Memuat awan dan salju...</small></header>
 <div id="layar" dir="ltr"><div id="gulir"><div id="map"><canvas id="c" width="2048" height="1024"></canvas><img id="awanImg" alt="" hidden><div id="pins"></div></div></div><div id="alat"><button id="plusP" type="button" aria-label="+">+</button><button id="minP" type="button" aria-label="−">−</button><button id="penuh" type="button" aria-label="Fullscreen"></button></div></div>
@@ -58,4 +72,13 @@ button{touch-action:manipulation}
 <section id="kartu"></section>
 <section><small id="kaki"></small></section>
 </main>
+<script>
+// Peta dipudarkan masuk tepat saat pertama kali digambar
+(()=>{const c=document.getElementById('c'),a=document.getElementById('awanImg'),p=WebGLRenderingContext.prototype;
+const tampil=()=>requestAnimationFrame(()=>c.classList.add('siap'));
+['drawArrays'].forEach(n=>{const asli=p[n];p[n]=function(...x){const h=asli.apply(this,x);if(this.canvas===c){p[n]=asli;tampil()}return h}});
+a.addEventListener('load',()=>requestAnimationFrame(()=>a.classList.add('siap')));
+setTimeout(tampil,1500); // cadangan bila peta digambar dengan cara lain
+})();
+</script>
 <script src="script.js"></script></body></html>
