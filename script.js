@@ -331,22 +331,6 @@ G.addEventListener("touchmove",e=>{
 G.addEventListener("touchend",()=>distance=0);
 G.onpointermove=e=>{if(e.pointerType==="mouse"&&e.buttons===1){G.scrollLeft-=e.movementX;G.scrollTop-=e.movementY}};
 
-// ===== ZONA WAKTU DARI TITIK PETA (@photostructure/tz-lookup), dimuat saat klik pertama =====
-let tzLoad,downAt;
-const loadTz=()=>tzLoad=tzLoad||new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@photostructure/tz-lookup@11.8.0/tz.js";s.onload=ok;s.onerror=()=>{tzLoad=null;s.remove();no()};document.head.append(s)});
-G.addEventListener("pointerdown",e=>downAt=[e.clientX,e.clientY]);
-G.addEventListener("click",async e=>{
-  if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5)return; // geser, bukan klik
-  const r=M.getBoundingClientRect(),lo=(e.clientX-r.left)/r.width*360-180,la=90-(e.clientY-r.top)/r.height*180;
-  if(Math.abs(lo)>180||Math.abs(la)>90)return;
-  try{
-    await loadTz();
-    const tz=tzlookup(la,lo),t=new Date(),m=gmtOffset(tz,t),u=Math.abs(m);
-    const jam=new Intl.DateTimeFormat(locale(),{timeZone:"UTC",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(+t+m*6e4)).replace(/\./g,":");
-    $("tajam").textContent=`${tz} · ${jam} · GMT${m<0?"-":"+"}${Math.floor(u/60)}${u%60?":"+String(u%60).padStart(2,"0"):""}`;
-  }catch(err){$("tajam").textContent="Zona waktu tidak dapat dimuat"}
-});
-
 // ===== FLAT GLOBE (WebGL) =====
 const gl=$("c").getContext("webgl");
 let uSun,uHas,uBounds,uDetail,uHasDetail,theme=0,detailTexture=null;
