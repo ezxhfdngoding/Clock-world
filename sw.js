@@ -1,6 +1,6 @@
 // network first, saved copy when the network fails
-const CACHE_NAME="worldclock-v2";
-self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(["./","script.js"])))});
+const CACHE_NAME="worldclock-v3";
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(["./","script.js","day.jpg","night.jpg"])))});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{
   const url=new URL(e.request.url);

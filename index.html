@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jam Dunia</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Clock</title>
+<link rel="preload" href="script.js" as="script">
 <style>
 body{margin:0;background:#050819;color:#eef1f6;font:14px/1.45 system-ui,sans-serif}
 main{max-width:1500px;margin:auto}
@@ -49,36 +50,40 @@ button{touch-action:manipulation}
 #layar.penuh #gulir{position:relative;display:flex;width:100%;height:100%;aspect-ratio:auto;overflow:auto;overscroll-behavior:none}
 #layar.penuh #map{flex:none;margin:auto}
 #layar.penuh #alat{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-/* transisi pembuka bertahap */
+/* opening: the frame shows at once, content eases in when it is ready */
 body{transition:background-color .4s ease,color .4s ease}
-@keyframes muncul{from{opacity:0;transform:translateY(8px)}}
+#bahasa{min-width:11em}
+@media (max-width:600px){#status{display:block;min-height:4.4em}}
+@keyframes naik{from{opacity:0;transform:translateY(10px)}}
 @keyframes pudar{from{opacity:0}}
-header{animation:muncul .45s ease-out backwards}
-#layar{animation:pudar .6s ease-out .08s backwards}
-#zoom{animation:muncul .45s ease-out .16s backwards}
-#zoom~section{animation:muncul .45s ease-out .24s backwards}
-#pins{animation:pudar .6s ease-out .3s backwards}
-#c{opacity:0;transition:opacity .7s ease}
+.isi #bahasa,.isi #pins,.isi #skala{animation:pudar .7s ease-out backwards}
+.isi #pins{animation-delay:.15s}
+.isi .kartu{animation:naik .7s cubic-bezier(.22,1,.36,1) backwards}
+.isi .kartu:nth-child(2){animation-delay:.06s}.isi .kartu:nth-child(3){animation-delay:.12s}.isi .kartu:nth-child(n+4){animation-delay:.18s}
+#c{opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 #c.siap{opacity:1}
-#awanImg{opacity:0;transition:opacity 1s ease}
+#awanImg{opacity:0;transition:opacity 1.4s ease-in-out}
 #awanImg.siap{opacity:.75}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1 id="h1">Jam Dunia</h1><select id="bahasa" aria-label="Language"></select><div id="mode"><button data-m="0">Otomatis</button><button data-m="1">Light</button><button data-m="2">Dark</button></div><small id="status">Memuat awan dan salju...</small></header>
+<header><h1 id="h1">World Clock</h1><select id="bahasa" aria-label="Language"></select><div id="mode"><button data-m="0">Auto</button><button data-m="1">Light</button><button data-m="2">Dark</button></div><small id="status">Loading clouds and snow...</small></header>
 <div id="layar" dir="ltr"><div id="gulir"><div id="map"><canvas id="c" width="2048" height="1024"></canvas><img id="awanImg" alt="" hidden><div id="pins"></div></div></div><div id="alat"><button id="plusP" type="button" aria-label="+">+</button><button id="minP" type="button" aria-label="−">−</button><button id="penuh" type="button" aria-label="Fullscreen"></button></div></div>
-<section id="zoom"><button id="min" aria-label="Perkecil">−</button><button id="plus" aria-label="Perbesar">+</button><button id="reset">Seluruh dunia</button><small id="skala"></small><small id="tajam"></small></section>
-<section><div id="bar"><input id="cari" placeholder="Tambah kota atau negara, mis. Liverpool, Kuching, Jeju, Jepang" autocomplete="off"><button id="bersih" type="button" aria-label="×" hidden></button></div><div id="hasil"></div></section>
+<section id="zoom"><button id="min" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Whole world</button><small id="skala"></small><small id="tajam"></small></section>
+<section><div id="bar"><input id="cari" placeholder="Add a city or country, e.g. Liverpool, Kuching, Jeju, Japan" autocomplete="off"><button id="bersih" type="button" aria-label="×" hidden></button></div><div id="hasil"></div></section>
 <section><select id="urut" style="width:100%"><option value="" hidden></option><option value="z1"></option><option value="z2"></option><option value="nama"></option><option value="negara"></option></select></section>
 <section id="kartu"></section>
 <section><small id="kaki"></small></section>
 </main>
 <script>
-// Peta dipudarkan masuk tepat saat pertama kali digambar
+// Fade the map in on its first draw
 (()=>{const c=document.getElementById('c'),a=document.getElementById('awanImg'),p=WebGLRenderingContext.prototype;
 const tampil=()=>requestAnimationFrame(()=>c.classList.add('siap'));
 ['drawArrays'].forEach(n=>{const asli=p[n];p[n]=function(...x){const h=asli.apply(this,x);if(this.canvas===c){p[n]=asli;tampil()}return h}});
 a.addEventListener('load',()=>requestAnimationFrame(()=>a.classList.add('siap')));
-setTimeout(tampil,1500); // cadangan bila peta digambar dengan cara lain
 })();
 </script>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script>
+<script>
+document.body.classList.add('isi');
+setTimeout(()=>document.body.classList.remove('isi'),1200); // so re-sorted cards do not replay
+</script></body></html>
