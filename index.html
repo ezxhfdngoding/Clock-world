@@ -8,82 +8,80 @@ main{max-width:1500px;margin:auto}
 header,section{padding:10px 14px}
 h1{font-size:18px;margin:0}
 small{color:#98a3bd}
-#gulir{overflow-x:auto}
-#gulir{aspect-ratio:2/1;cursor:grab;touch-action:pan-x pan-y;scrollbar-width:none}
+#scroller{overflow-x:auto}
+#scroller{aspect-ratio:2/1;cursor:grab;touch-action:pan-x pan-y;scrollbar-width:none}
 #map{position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;--f:12px;--p:13px;user-select:none}
 #pins{position:absolute;inset:0;overflow:hidden}
-#awanImg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.75;pointer-events:none}
-.bd{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:4px}
-#zoom{display:flex;flex-wrap:wrap;column-gap:8px;align-items:center;touch-action:pan-x pan-y}#zoom button{flex:none;white-space:nowrap;min-width:46px;height:44px}#skala{white-space:nowrap}#tajam{flex-basis:100%;height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#mode{display:flex;gap:6px;margin:8px 0}#mode .aktif{background:#3b6cff;color:#fff}
-body.terang{background:#f4f6fb;color:#131a2e}
-.terang small{color:#55607a}.terang select,.terang input,.terang button,.terang .kartu{background:#fff;border:1px solid #c5cde0}
+#cloudImg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.75;pointer-events:none}
+.flag{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:4px}
+#zoom{display:flex;flex-wrap:wrap;column-gap:8px;align-items:center;touch-action:pan-x pan-y}#zoom button{flex:none;white-space:nowrap;min-width:46px;height:44px}#scale{white-space:nowrap}#detail{flex-basis:100%;height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#mode{display:flex;gap:6px;margin:8px 0}#mode .active{background:#3b6cff;color:#fff}
+body.light{background:#f4f6fb;color:#131a2e}
+.light small{color:#55607a}.light select,.light input,.light button,.light .card{background:#fff;border:1px solid #c5cde0}
 canvas{position:absolute;display:block}
 .pin{position:absolute;width:0;height:0}
 .pin u{position:absolute;width:var(--p);height:var(--p);left:calc(var(--p)/-2);top:calc(var(--p)*-1.207);box-sizing:border-box;background:#ff4d4d;border:1px solid #fff;border-radius:50% 50% 0 50%;transform:rotate(45deg)}
-.pin.lain u{background:#ffd166;border-color:#000}
+.pin.other u{background:#ffd166;border-color:#000}
 .pin span{color:#fff;position:absolute;left:calc(var(--p)*.6);top:calc(var(--p)*-1.3);white-space:nowrap;font-size:var(--f);line-height:1.2;cursor:pointer;text-shadow:0 0 3px #000,0 0 3px #000}
 select,input,button{font:inherit;background:#111a35;color:inherit;border:1px solid #34406a;border-radius:6px;padding:9px 12px}
 input{width:100%;box-sizing:border-box}
-.kartu .bd{height:26px!important;vertical-align:-7px;margin-inline-end:8px}
-.kartu>div{padding-inline-end:34px}
-#hasil button{display:block;width:100%;text-align:left;margin-top:4px}
-#kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.kartu{background:#0d1530;border-radius:8px;padding:10px 12px;position:relative}
-.kartu b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
-.kartu button{position:absolute;inset-inline-end:6px;top:6px;padding:0 8px}
-.kartu[data-id]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.kartu.diseret{outline:2px dashed #3b6cff;opacity:.3;cursor:grabbing}.kartu.melayang{position:fixed;box-sizing:border-box;margin:0;z-index:99;pointer-events:none;outline:2px solid #3b6cff;box-shadow:0 10px 24px #0006}
+.card .flag{height:26px!important;vertical-align:-7px;margin-inline-end:8px}
+.card>div{padding-inline-end:34px}
+#results button{display:block;width:100%;text-align:left;margin-top:4px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{background:#0d1530;border-radius:8px;padding:10px 12px;position:relative}
+.card b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+.card button{position:absolute;inset-inline-end:6px;top:6px;padding:0 8px}
+.card[data-id]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card.dragged{outline:2px dashed #3b6cff;opacity:.3;cursor:grabbing}.card.floating{position:fixed;box-sizing:border-box;margin:0;z-index:99;pointer-events:none;outline:2px solid #3b6cff;box-shadow:0 10px 24px #0006}
 button{touch-action:manipulation}
-#gulir.diperbesar{overscroll-behavior:contain}
+#scroller.zoomed{overscroll-behavior:contain}
 .ik{width:1.2em;height:1.2em;fill:currentColor;vertical-align:-.25em}
-.bd{height:20px!important;width:auto!important;border-radius:0!important;object-fit:contain;vertical-align:-3px;margin-inline-end:6px;box-shadow:0 0 0 1px #8886}
-#bar{position:relative}#bar input{padding-inline-end:44px}#bersih{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);border:0!important;background:none!important;padding:8px}#bersih[hidden]{display:none}
+.flag{height:20px!important;width:auto!important;border-radius:0!important;object-fit:contain;vertical-align:-3px;margin-inline-end:6px;box-shadow:0 0 0 1px #8886}
+#bar{position:relative}#bar input{padding-inline-end:44px}#clear{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);border:0!important;background:none!important;padding:8px}#clear[hidden]{display:none}
 .pin u{width:calc(var(--p)*1.7)!important;height:calc(var(--p)*1.7)!important;left:calc(var(--p)*-.85)!important;top:calc(var(--p)*-1.56)!important;background:none!important;border:0!important;border-radius:0!important;transform:none!important;color:#ff4d4d;text-decoration:none}
-.pin.lain u{color:#ffd166}.pin u .ik{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px #000)}
-#layar{position:relative}
-#alat{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:8px}
-#alat button{width:42px;height:42px;padding:0;background:#000a!important;color:#fff!important;border:1px solid #fff6!important;font-size:22px;line-height:1}
-#alat .ik{width:26px;height:26px}
-#plusP,#minP{display:none}#layar.penuh #plusP,#layar.penuh #minP{display:block}
-#layar.penuh{position:fixed;inset:0;z-index:50;background:#050819}
-#layar.penuh #gulir{position:relative;display:flex;width:100%;height:100%;aspect-ratio:auto;overflow:auto;overscroll-behavior:none}
-#layar.penuh #map{flex:none;margin:auto}
-#layar.penuh #alat{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-/* opening: the frame shows at once, content eases in when it is ready */
+.pin.other u{color:#ffd166}.pin u .ik{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px #000)}
+#screen{position:relative}
+#tools{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:8px}
+#tools button{width:42px;height:42px;padding:0;background:#000a!important;color:#fff!important;border:1px solid #fff6!important;font-size:22px;line-height:1}
+#tools .ik{width:26px;height:26px}
+#fsPlus,#fsMinus{display:none}#screen.full #fsPlus,#screen.full #fsMinus{display:block}
+#screen.full{position:fixed;inset:0;z-index:50;background:#050819}
+#screen.full #scroller{position:relative;display:flex;width:100%;height:100%;aspect-ratio:auto;overflow:auto;overscroll-behavior:none}
+#screen.full #map{flex:none;margin:auto}
+#screen.full #tools{right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 body{transition:background-color .4s ease,color .4s ease}
-#bahasa{min-width:11em}
+#language{min-width:11em}
 @media (max-width:600px){#status{display:block;min-height:4.4em}}
-@keyframes naik{from{opacity:0;transform:translateY(10px)}}
-@keyframes pudar{from{opacity:0}}
-.isi #bahasa,.isi #pins,.isi #skala{animation:pudar .7s ease-out backwards}
-.isi #pins{animation-delay:.15s}
-.isi .kartu{animation:naik .7s cubic-bezier(.22,1,.36,1) backwards}
-.isi .kartu:nth-child(2){animation-delay:.06s}.isi .kartu:nth-child(3){animation-delay:.12s}.isi .kartu:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+.ready #language,.ready #pins,.ready #scale{animation:fade .7s ease-out backwards}
+.ready #pins{animation-delay:.15s}
+.ready .card{animation:rise .7s cubic-bezier(.22,1,.36,1) backwards}
+.ready .card:nth-child(2){animation-delay:.06s}.ready .card:nth-child(3){animation-delay:.12s}.ready .card:nth-child(n+4){animation-delay:.18s}
 #c{opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
-#c.siap{opacity:1}
-#awanImg{opacity:0;transition:opacity 1.4s ease-in-out}
-#awanImg.siap{opacity:.75}
+#c.drawn{opacity:1}
+#cloudImg{opacity:0;transition:opacity 1.4s ease-in-out}
+#cloudImg.drawn{opacity:.75}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1 id="h1">World Clock</h1><select id="bahasa" aria-label="Language"></select><div id="mode"><button data-m="0">Auto</button><button data-m="1">Light</button><button data-m="2">Dark</button></div><small id="status">Loading clouds and snow...</small></header>
-<div id="layar" dir="ltr"><div id="gulir"><div id="map"><canvas id="c" width="2048" height="1024"></canvas><img id="awanImg" alt="" hidden><div id="pins"></div></div></div><div id="alat"><button id="plusP" type="button" aria-label="+">+</button><button id="minP" type="button" aria-label="−">−</button><button id="penuh" type="button" aria-label="Fullscreen"></button></div></div>
-<section id="zoom"><button id="min" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Whole world</button><small id="skala"></small><small id="tajam"></small></section>
-<section><div id="bar"><input id="cari" placeholder="Add a city or country, e.g. Liverpool, Kuching, Jeju, Japan" autocomplete="off"><button id="bersih" type="button" aria-label="×" hidden></button></div><div id="hasil"></div></section>
-<section><select id="urut" style="width:100%"><option value="" hidden></option><option value="z1"></option><option value="z2"></option><option value="nama"></option><option value="negara"></option></select></section>
-<section id="kartu"></section>
-<section><small id="kaki"></small></section>
+<header><h1 id="h1">World Clock</h1><select id="language" aria-label="Language"></select><div id="mode"><button data-m="0">Auto</button><button data-m="1">Light</button><button data-m="2">Dark</button></div><small id="status">Loading clouds and snow...</small></header>
+<div id="screen" dir="ltr"><div id="scroller"><div id="map"><canvas id="c" width="2048" height="1024"></canvas><img id="cloudImg" alt="" hidden><div id="pins"></div></div></div><div id="tools"><button id="fsPlus" type="button" aria-label="+">+</button><button id="fsMinus" type="button" aria-label="−">−</button><button id="fullscreen" type="button" aria-label="Fullscreen"></button></div></div>
+<section id="zoom"><button id="min" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Whole world</button><small id="scale"></small><small id="detail"></small></section>
+<section><div id="bar"><input id="search" placeholder="Add a city or country, e.g. Liverpool, Kuching, Jeju, Japan" autocomplete="off"><button id="clear" type="button" aria-label="×" hidden></button></div><div id="results"></div></section>
+<section><select id="sort" style="width:100%"><option value="" hidden></option><option value="z1"></option><option value="z2"></option><option value="name"></option><option value="country"></option></select></section>
+<section id="cards"></section>
+<section><small id="footer"></small></section>
 </main>
 <script>
-// Fade the map in on its first draw
-(()=>{const c=document.getElementById('c'),a=document.getElementById('awanImg'),p=WebGLRenderingContext.prototype;
-const tampil=()=>requestAnimationFrame(()=>c.classList.add('siap'));
-['drawArrays'].forEach(n=>{const asli=p[n];p[n]=function(...x){const h=asli.apply(this,x);if(this.canvas===c){p[n]=asli;tampil()}return h}});
-a.addEventListener('load',()=>requestAnimationFrame(()=>a.classList.add('siap')));
+(()=>{const c=document.getElementById('c'),a=document.getElementById('cloudImg'),p=WebGLRenderingContext.prototype;
+const reveal=()=>requestAnimationFrame(()=>c.classList.add('drawn'));
+['drawArrays'].forEach(n=>{const original=p[n];p[n]=function(...x){const h=original.apply(this,x);if(this.canvas===c){p[n]=original;reveal()}return h}});
+a.addEventListener('load',()=>requestAnimationFrame(()=>a.classList.add('drawn')));
 })();
 </script>
 <script src="script.js"></script>
 <script>
-document.body.classList.add('isi');
-setTimeout(()=>document.body.classList.remove('isi'),1200); // so re-sorted cards do not replay
+document.body.classList.add('ready');
+setTimeout(()=>document.body.classList.remove('ready'),1200);
 </script></body></html>

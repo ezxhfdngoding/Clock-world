@@ -4,7 +4,7 @@ const ICONS={"close": "<path d=\"M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 1
 ICONS.swap_vert='<path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/>';
 ICONS.fullscreen="<path d='m15 3 2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3h-6zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3v6zm6 12-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6h6zm12-6-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6v-6z'/>";ICONS.fullscreen_exit="<path d='M9 9V3H7v2.59L3.91 2.5 2.5 3.91 5.59 7H3v2h6zm12 0V7h-2.59l3.09-3.09-1.41-1.41L17 5.59V3h-2v6h6zM3 15v2h2.59L2.5 20.09l1.41 1.41L7 18.41V21h2v-6H3zm12 0v6h2v-2.59l3.09 3.09 1.41-1.41L18.41 17H21v-2h-6z'/>";
 const icon=n=>`<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
-const flag=k=>FLAGS[k.f]?`<img class="bd" alt="" src="data:image/png;base64,${FLAGS[k.f]}">`:"";
+const flag=k=>FLAGS[k.f]?`<img class="flag" alt="" src="data:image/png;base64,${FLAGS[k.f]}">`:"";
 const $=id=>document.getElementById(id), R=Math.PI/180;
 const STRINGS={"id": ["Bahasa Indonesia", "Jam Dunia", "Otomatis", "Seluruh dunia", "Tambah kota atau negara", "kota ditemukan", "ibu kota", "Tampilkan lebih banyak", "Waktu perangkat Anda", "Hapus", "Awan", "Awan: gagal diunduh", "Salju: perkiraan model cuaca", "Salju: PERKIRAAN musim (data gagal diunduh)", "detail NASA", "detail NASA gagal diunduh", "tidak di PBB", "pengamat PBB", "status disengketakan", "Sumber", "Memuat..."], "en": ["English", "World Clock", "Auto", "Whole world", "Add a city or country", "cities found", "capital", "Show more", "Your device time", "Remove", "Clouds", "Clouds: download failed", "Snow: weather model estimate", "Snow: SEASONAL ESTIMATE (download failed)", "NASA detail", "NASA detail failed to load", "not in the UN", "UN observer", "disputed status", "Sources", "Loading..."], "zh": ["中文", "世界时钟", "自动", "全球", "添加城市或国家", "个城市", "首都", "显示更多", "本机时间", "删除", "云图", "云图：下载失败", "积雪：天气模型估算", "积雪：季节估算（下载失败）", "NASA 高清细节", "NASA 细节加载失败", "非联合国成员", "联合国观察员", "地位有争议", "数据来源", "加载中..."], "es": ["Español", "Reloj mundial", "Automático", "Todo el mundo", "Añadir ciudad o país", "ciudades encontradas", "capital", "Mostrar más", "Hora de tu dispositivo", "Eliminar", "Nubes", "Nubes: error de descarga", "Nieve: estimación de modelo", "Nieve: ESTIMACIÓN estacional (error de descarga)", "detalle NASA", "no se pudo cargar el detalle NASA", "fuera de la ONU", "observador de la ONU", "estatus disputado", "Fuentes", "Cargando..."], "ar": ["العربية", "الساعة العالمية", "تلقائي", "العالم كله", "أضف مدينة أو دولة", "مدينة", "العاصمة", "عرض المزيد", "وقت جهازك", "حذف", "السحب", "السحب: فشل التنزيل", "الثلج: تقدير نموذج الطقس", "الثلج: تقدير موسمي (فشل التنزيل)", "تفاصيل ناسا", "تعذر تحميل تفاصيل ناسا", "ليست عضواً في الأمم المتحدة", "مراقب في الأمم المتحدة", "وضع متنازع عليه", "المصادر", "جارٍ التحميل..."], "hi": ["हिन्दी", "विश्व घड़ी", "स्वचालित", "पूरी दुनिया", "शहर या देश जोड़ें", "शहर मिले", "राजधानी", "और दिखाएँ", "आपके डिवाइस का समय", "हटाएँ", "बादल", "बादल: डाउनलोड विफल", "बर्फ़: मौसम मॉडल अनुमान", "बर्फ़: मौसमी अनुमान (डाउनलोड विफल)", "NASA विवरण", "NASA विवरण लोड नहीं हुआ", "UN सदस्य नहीं", "UN पर्यवेक्षक", "विवादित स्थिति", "स्रोत", "लोड हो रहा है..."], "fr": ["Français", "Horloge mondiale", "Automatique", "Monde entier", "Ajouter une ville ou un pays", "villes trouvées", "capitale", "Afficher plus", "Heure de votre appareil", "Supprimer", "Nuages", "Nuages : échec du téléchargement", "Neige : estimation de modèle", "Neige : ESTIMATION saisonnière (échec)", "détail NASA", "échec du détail NASA", "hors ONU", "observateur à l’ONU", "statut contesté", "Sources", "Chargement..."], "pt": ["Português", "Relógio mundial", "Automático", "Mundo inteiro", "Adicionar cidade ou país", "cidades encontradas", "capital", "Mostrar mais", "Hora do seu aparelho", "Remover", "Nuvens", "Nuvens: falha ao baixar", "Neve: estimativa de modelo", "Neve: ESTIMATIVA sazonal (falha ao baixar)", "detalhe NASA", "falha no detalhe NASA", "fora da ONU", "observador da ONU", "status disputado", "Fontes", "Carregando..."], "ru": ["Русский", "Мировые часы", "Авто", "Весь мир", "Добавить город или страну", "городов найдено", "столица", "Показать ещё", "Время устройства", "Удалить", "Облака", "Облака: ошибка загрузки", "Снег: оценка модели погоды", "Снег: СЕЗОННАЯ ОЦЕНКА (ошибка загрузки)", "детали NASA", "детали NASA не загрузились", "не член ООН", "наблюдатель ООН", "спорный статус", "Источники", "Загрузка..."], "ja": ["日本語", "世界時計", "自動", "全世界", "都市または国を追加", "件の都市", "首都", "もっと見る", "端末の時刻", "削除", "雲", "雲：取得失敗", "雪：気象モデル推定", "雪：季節推定（取得失敗）", "NASA詳細画像", "NASA詳細の取得失敗", "国連非加盟", "国連オブザーバー", "帰属係争中", "出典", "読み込み中..."], "ko": ["한국어", "세계 시계", "자동", "전 세계", "도시 또는 국가 추가", "개 도시", "수도", "더 보기", "기기 시간", "삭제", "구름", "구름: 다운로드 실패", "눈: 기상 모델 추정", "눈: 계절 추정 (다운로드 실패)", "NASA 상세", "NASA 상세 로드 실패", "유엔 비회원", "유엔 참관", "분쟁 지위", "출처", "불러오는 중..."], "de": ["Deutsch", "Weltuhr", "Automatisch", "Ganze Welt", "Stadt oder Land hinzufügen", "Städte gefunden", "Hauptstadt", "Mehr anzeigen", "Gerätezeit", "Entfernen", "Wolken", "Wolken: Download fehlgeschlagen", "Schnee: Wettermodell-Schätzung", "Schnee: saisonale SCHÄTZUNG (Download fehlgeschlagen)", "NASA-Details", "NASA-Details nicht geladen", "nicht in der UNO", "UN-Beobachter", "Status umstritten", "Quellen", "Lädt..."]},
 KK=["nama", "judul", "auto", "dunia", "cari", "temu", "cap", "lagi", "lokal", "hapus", "awan", "awanX", "salju", "saljuX", "nasa", "nasaX", "nonPBB", "obs", "sengketa", "sumber", "muat"];
@@ -44,20 +44,20 @@ const save=()=>{try{localStorage.setItem("jamdunia2",JSON.stringify(selected))}c
 navigator.storage?.persist?.().catch(()=>{});
 
 function renderCards(){
-  $("kartu").innerHTML="";$("pins").innerHTML="";
+  $("cards").innerHTML="";$("pins").innerHTML="";
   for(const k of selectedCities()){
-    const d=document.createElement("div");d.className="kartu";d.dataset.tz=k.tz;if(k.neg)d.dataset.id=keyOf(k);
+    const d=document.createElement("div");d.className="card";d.dataset.tz=k.tz;if(k.neg)d.dataset.id=keyOf(k);
     d.innerHTML=`<div>${flag(k)}${k.n}</div><small>${k.neg?(k.wil?k.wil+", ":"")+k.neg+(k.note?" ("+k.note+")":""):k.tz}</small><b></b><small></small>`;
     if(k.neg){
       const x=document.createElement("button");x.innerHTML=icon("close");x.ariaLabel=T("hapus")+" "+k.n;
       x.onclick=()=>{selected=selected.filter(i=>i!==keyOf(k));save();renderCards()};d.append(x);makeDraggable(d);
     }
-    $("kartu").append(d);
+    $("cards").append(d);
   }
   drawPins();
 }
 // ===== CARD ORDER =====
-const cityCards=()=>[...$("kartu").querySelectorAll(".kartu[data-id]")];
+const cityCards=()=>[...$("cards").querySelectorAll(".card[data-id]")];
 function saveOrder(){
   const order=cityCards().map(d=>d.dataset.id);
   selected=[...order,...selected.filter(i=>!order.includes(i))];save();drawPins();
@@ -79,9 +79,9 @@ let drag=null;
 function startDrag(d,x,y){
   if(drag)return;
   const r=d.getBoundingClientRect(),ghost=d.cloneNode(true);
-  ghost.classList.add("melayang");ghost.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  ghost.classList.add("floating");ghost.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
   document.body.append(ghost);
-  drag={d,x,y,bayang:ghost,x0:x,y0:y};d.classList.add("diseret");navigator.vibrate?.(15);
+  drag={d,x,y,bayang:ghost,x0:x,y0:y};d.classList.add("dragged");navigator.vibrate?.(15);
   const scrollStep=()=>{
     if(!drag)return;
     const v=drag.y<70?-10:drag.y>innerHeight-70?10:0;if(v){scrollBy(0,v);updateDrag(drag.x,drag.y)}
@@ -91,16 +91,16 @@ function startDrag(d,x,y){
 function updateDrag(x,y){
   drag.x=x;drag.y=y;
   drag.bayang.style.transform=`translate(${x-drag.x0}px,${y-drag.y0}px) scale(1.03)`;
-  const t=document.elementFromPoint(x,y)?.closest(".kartu[data-id]");if(t&&t!==drag.d&&!t.getAnimations().length)moveCard(drag.d,t);
+  const t=document.elementFromPoint(x,y)?.closest(".card[data-id]");if(t&&t!==drag.d&&!t.getAnimations().length)moveCard(drag.d,t);
 }
-function endDrag(){if(!drag)return;$("urut").value="";drag.bayang.remove();drag.d.classList.remove("diseret");drag=null;saveOrder()}
+function endDrag(){if(!drag)return;$("sort").value="";drag.bayang.remove();drag.d.classList.remove("dragged");drag=null;saveOrder()}
 function makeDraggable(d){
   let holdTimer,initialMode;
   d.tabIndex=0;
   d.oncontextmenu=e=>e.preventDefault();
   d.onkeydown=e=>{
     const direction={ArrowUp:-1,ArrowDown:1}[e.key];if(!direction||e.target!==d)return;e.preventDefault();
-    const a=cityCards(),t=a[a.indexOf(d)+direction];if(t){moveCard(d,t);saveOrder();$("urut").value=""}
+    const a=cityCards(),t=a[a.indexOf(d)+direction];if(t){moveCard(d,t);saveOrder();$("sort").value=""}
   };
   d.addEventListener("touchstart",e=>{
     clearTimeout(holdTimer);
@@ -135,15 +135,15 @@ function gmtOffset(tz,t){
 }
 function sortByZone(direction){
   const t=new Date(),g=d=>{try{return gmtOffset(d.dataset.tz,t)}catch(e){return 0}};
-  $("kartu").append(...cityCards().sort((a,b)=>direction*(g(a)-g(b))||a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent)));
+  $("cards").append(...cityCards().sort((a,b)=>direction*(g(a)-g(b))||a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent)));
   saveOrder();
 }
 const countryText=d=>d.querySelector("small").textContent.replace(/ \(.*/,"").split(", ").pop();
-$("urut").onchange=()=>{
-  const v=$("urut").value;
+$("sort").onchange=()=>{
+  const v=$("sort").value;
   if(v[0]==="z")return sortByZone(v==="z1"?1:-1);
-  const pick=v==="nama"?d=>d.firstElementChild.textContent:countryText;
-  $("kartu").append(...cityCards().sort((a,b)=>pick(a).localeCompare(pick(b),locale())||a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent,locale())));
+  const pick=v==="name"?d=>d.firstElementChild.textContent:countryText;
+  $("cards").append(...cityCards().sort((a,b)=>pick(a).localeCompare(pick(b),locale())||a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent,locale())));
   saveOrder();
 };
 // 2026 rule changes old devices may not know: use an equivalent fixed-offset zone
@@ -200,7 +200,7 @@ function tick(){
   const t=new Date();
   const f=(tz,o)=>{try{return new Intl.DateTimeFormat(locale(),{timeZone:tz,...o}).format(t)}catch(e){return "?"}};
   const timeIn=(tz,d)=>f(tz,{hour:"2-digit",minute:"2-digit",second:d?"2-digit":undefined,hourCycle:"h23"}).replace(/\./g,":");
-  for(const d of $("kartu").children){
+  for(const d of $("cards").children){
     let m;try{m=gmtOffset(d.dataset.tz,t)}catch(e){continue}
     const formatDate=o=>new Intl.DateTimeFormat(locale(),{timeZone:"UTC",...o}).format(new Date(+t+m*6e4));
     const u=Math.abs(Math.round(m)),gmt="GMT"+(u?(m<0?"-":"+")+Math.floor(u/60)+(u%60?":"+String(u%60).padStart(2,"0"):""):"");
@@ -211,29 +211,29 @@ function tick(){
 const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 let searchIndex,limit=60;
 function runSearch(){
-  const q=plain($("cari").value.trim());$("hasil").innerHTML="";
+  const q=plain($("search").value.trim());$("results").innerHTML="";
   if(q.length<2)return;
   searchIndex=searchIndex||CITIES.map(k=>plain(`${k.n} ${k.wil||""} ${k.neg} ${k.alias||""}`));
   const cellValue=k=>{const n=plain(k.n);return n===q?0:n.startsWith(q)?1:2};
   const exists=CITIES.filter((k,i)=>searchIndex[i].includes(q)).map(k=>[cellValue(k),k]).sort((a,b)=>a[0]-b[0]||b[1].cap-a[1].cap);
-  const info=document.createElement("small");info.textContent=exists.length+" "+T("temu");$("hasil").append(info);
+  const info=document.createElement("small");info.textContent=exists.length+" "+T("temu");$("results").append(info);
   for(const [,k] of exists.slice(0,limit)){
     const b=document.createElement("button");
     b.innerHTML=`${flag(k)}${k.n}, ${k.wil?k.wil+", ":""}${k.neg}${k.cap?" ("+T("cap")+")":""}`;
     b.onclick=()=>{if(!selected.includes(keyOf(k)))selected.push(keyOf(k));save();renderCards();
-      $("urut").value="";$("cari").blur();$("cari").value="";$("cari").oninput();
+      $("sort").value="";$("search").blur();$("search").value="";$("search").oninput();
       const d=cityCards().find(e=>e.dataset.id===String(keyOf(k)));
       if(d){d.scrollIntoView({behavior:"smooth",block:"center"});d.animate([{outline:"3px solid #3b6cff"},{outline:"3px solid transparent"}],{duration:2000,easing:"ease-in"})}
     };
-    $("hasil").append(b);
+    $("results").append(b);
   }
   if(exists.length>limit){
     const b=document.createElement("button");b.textContent=T("lagi");
-    b.onclick=()=>{limit+=100;runSearch()};$("hasil").append(b);
+    b.onclick=()=>{limit+=100;runSearch()};$("results").append(b);
   }
 }
-$("cari").oninput=()=>{limit=60;$("bersih").hidden=!$("cari").value;runSearch()};
-$("bersih").onclick=()=>{$("cari").value="";$("cari").oninput();$("cari").focus()};
+$("search").oninput=()=>{limit=60;$("clear").hidden=!$("search").value;runSearch()};
+$("clear").onclick=()=>{$("search").value="";$("search").oninput();$("search").focus()};
 
 // ===== HIGH DETAIL (NASA GIBS) FOR THE ZOOMED AREA =====
 let sendRequest=0,detailTimer;
@@ -247,18 +247,18 @@ async function detailImage(){
   try{
     const [a,b]=await Promise.all([loadImage(url("BlueMarble_ShadedRelief_Bathymetry")),loadImage(url("VIIRS_Black_Marble"))]);
     if(no!==sendRequest)return;
-    texture(4,a);texture(5,b);detailTexture=[x/w,y/h,vw/w,vh/h];draw();$("tajam").textContent=T("nasa");
-  }catch(e){$("tajam").textContent=T("nasaX")}
+    texture(4,a);texture(5,b);detailTexture=[x/w,y/h,vw/w,vh/h];draw();$("detail").textContent=T("nasa");
+  }catch(e){$("detail").textContent=T("nasaX")}
 }
-const needsDetail=()=>{clearTimeout(detailTimer);$("tajam").textContent="";detailTimer=setTimeout(detailImage,500)};
+const needsDetail=()=>{clearTimeout(detailTimer);$("detail").textContent="";detailTimer=setTimeout(detailImage,500)};
 
 // ===== ZOOM + PINS =====
-const G=$("gulir"),M=$("map");
+const G=$("scroller"),M=$("map");
 let z=1,delay;
 function drawPins(){
   const w=M.clientWidth,h=M.clientHeight,smallest=G.clientWidth<600,font=smallest?10:Math.max(9,12-(z-1)*.6),p=Math.max(7,(smallest?10:13)-(z-1)*1.2);
   M.style.setProperty("--f",font+"px");M.style.setProperty("--p",p+"px");
-  $("pins").innerHTML="";$("skala").innerHTML=icon("search")+" "+z.toFixed(1)+"×";
+  $("pins").innerHTML="";$("scale").innerHTML=icon("search")+" "+z.toFixed(1)+"×";
   for(const k of selectedCities()){
     const e=document.createElement("div");e.className="pin";
     e.style.left=(k.lo+180)/3.6+"%";e.style.top=(90-k.la)/1.8+"%";
@@ -280,14 +280,14 @@ function drawPins(){
   });
 }
 const later=()=>{clearTimeout(delay);delay=setTimeout(drawPins,120)};
-const LY=$("layar");
+const LY=$("screen");
 let full=false,auto=false,previous;
 const base=()=>Math.min(G.clientWidth,G.clientHeight*2);
 const fillScreen=()=>Math.max(1,G.clientHeight*2/base());
 function setZoom(fresh,cx=G.clientWidth/2,cy=G.clientHeight/2){
   fresh=Math.min(10,Math.max(1,fresh));
   const oldRects=M.clientWidth,ux=(G.scrollLeft+cx-(full?M.offsetLeft:0))/oldRects,uy=(G.scrollTop+cy-(full?M.offsetTop:0))/(oldRects/2);
-  z=fresh;G.classList.toggle("diperbesar",z>1);
+  z=fresh;G.classList.toggle("zoomed",z>1);
   M.style.width=full?z*base()+"px":z*100+"%";
   G.scrollLeft=ux*M.clientWidth-cx+(full?M.offsetLeft:0);G.scrollTop=uy*M.clientHeight-cy+(full?M.offsetTop:0);
   drawPins();draw();needsDetail();
@@ -295,22 +295,22 @@ function setZoom(fresh,cx=G.clientWidth/2,cy=G.clientHeight/2){
 function setFullscreen(wanted){
   if(wanted===full)return;
   if(wanted)previous=[z,G.scrollLeft,G.scrollTop];
-  full=auto=wanted;LY.classList.toggle("penuh",wanted);
+  full=auto=wanted;LY.classList.toggle("full",wanted);
   document.body.style.overflow=wanted?"hidden":"";
-  $("penuh").innerHTML=icon(wanted?"fullscreen_exit":"fullscreen");
+  $("fullscreen").innerHTML=icon(wanted?"fullscreen_exit":"fullscreen");
   if(wanted){
     LY.requestFullscreen?.().catch(()=>{});
     M.style.width=base()+"px";z=1;setZoom(fillScreen());
   }else{
     if(document.fullscreenElement)document.exitFullscreen();
     z=previous[0];M.style.width=z*100+"%";G.scrollLeft=previous[1];G.scrollTop=previous[2];
-    G.classList.toggle("diperbesar",z>1);drawPins();draw();needsDetail();
+    G.classList.toggle("zoomed",z>1);drawPins();draw();needsDetail();
   }
 }
-$("penuh").innerHTML=icon("fullscreen");
-$("penuh").onclick=()=>setFullscreen(!full);
-$("plusP").onclick=()=>{auto=false;setZoom(z*1.5)};
-$("minP").onclick=()=>{auto=false;setZoom(z/1.5)};
+$("fullscreen").innerHTML=icon("fullscreen");
+$("fullscreen").onclick=()=>setFullscreen(!full);
+$("fsPlus").onclick=()=>{auto=false;setZoom(z*1.5)};
+$("fsMinus").onclick=()=>{auto=false;setZoom(z/1.5)};
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)setFullscreen(false)});
 addEventListener("keydown",e=>{if(e.key==="Escape")setFullscreen(false)});
 addEventListener("resize",()=>{if(full)setTimeout(()=>setZoom(auto?fillScreen():z),60)});
@@ -367,7 +367,7 @@ async function eumetsatClouds(){
   const data=context.getImageData(0,0,2048,1024),p=data.data;
   for(let n=0;n<p.length;n+=4)p[n]=p[n+1]=p[n+2]=Math.max(0,(p[n]-100)*1.8);
   context.putImageData(data,0,0);
-  texture(2,canvas);gl.uniform1f(uHas,1);$("awanImg").hidden=true;
+  texture(2,canvas);gl.uniform1f(uHas,1);$("cloudImg").hidden=true;
   cloudTime={w:Date.now(),terbit:false};statusNote.awan="awan";
 }
 async function clouds(){
@@ -377,13 +377,13 @@ async function clouds(){
     const issued=Date.parse(r.headers.get("last-modified"))||0;
     const blobUrl=URL.createObjectURL(await r.blob());
     try{texture(2,await loadImage(blobUrl))}finally{URL.revokeObjectURL(blobUrl)}
-    gl.uniform1f(uHas,1);$("awanImg").hidden=true;
+    gl.uniform1f(uHas,1);$("cloudImg").hidden=true;
     cloudTime={w:issued||Date.now(),terbit:!!issued};statusNote.awan="awan";
   }catch(e){
     // second source: EUMETSAT directly
     try{await eumetsatClouds();writeStatus();draw();return}catch(err){}
     if(cloudTime){writeStatus();return}  // the old image stays on screen
-    const l=$("awanImg");
+    const l=$("cloudImg");
     l.onload=()=>{l.hidden=false;cloudTime=null;statusNote.awan="awan";writeStatus()};
     l.onerror=()=>{l.hidden=true;statusNote.awan="awanX";writeStatus();clearTimeout(redraw);redraw=setTimeout(clouds,12e4)};
     statusNote.awan="muat";
@@ -555,8 +555,8 @@ const systemLight=matchMedia("(prefers-color-scheme: light)");
 function setMode(m){
   theme=m;try{localStorage.setItem("jamdunia-mode",m)}catch(e){}
   const light=m===1||(m===0&&systemLight.matches);
-  document.body.classList.toggle("terang",light);document.documentElement.style.colorScheme=light?"light":"dark";
-  for(const b of $("mode").children)b.classList.toggle("aktif",+b.dataset.m===m);
+  document.body.classList.toggle("light",light);document.documentElement.style.colorScheme=light?"light":"dark";
+  for(const b of $("mode").children)b.classList.toggle("active",+b.dataset.m===m);
 }
 systemLight.onchange=()=>setMode(theme);
 $("mode").onclick=e=>{if(e.target.dataset.m)setMode(+e.target.dataset.m)};
@@ -580,12 +580,12 @@ function setLanguage(b){
   document.documentElement.lang=language;document.documentElement.dir=language==="ar"?"rtl":"ltr";
   document.title=$("h1").textContent=T("judul");
   $("mode").children[0].innerHTML=icon("brightness_auto")+" "+T("auto");$("mode").children[1].innerHTML=icon("light_mode")+" Light";$("mode").children[2].innerHTML=icon("dark_mode")+" Dark";
-  $("min").innerHTML=icon("remove");$("plus").innerHTML=icon("add");$("reset").innerHTML=icon("public")+" "+T("dunia");$("bersih").innerHTML=icon("close");{const [j,z,c,g]=({"id": ["Urutkan berdasarkan", "Zona waktu", "Nama kota", "Negara"], "en": ["Sort by", "Time zone", "City name", "Country"], "zh": ["排序方式", "时区", "城市名称", "国家"], "es": ["Ordenar por", "Zona horaria", "Ciudad", "País"], "ar": ["ترتيب حسب", "المنطقة الزمنية", "اسم المدينة", "البلد"], "hi": ["क्रम", "समय क्षेत्र", "शहर का नाम", "देश"], "fr": ["Trier par", "Fuseau horaire", "Ville", "Pays"], "pt": ["Ordenar por", "Fuso horário", "Cidade", "País"], "ru": ["Сортировка", "Часовой пояс", "Город", "Страна"], "ja": ["並べ替え", "タイムゾーン", "都市名", "国"], "ko": ["정렬 기준", "시간대", "도시 이름", "국가"], "de": ["Sortieren nach", "Zeitzone", "Stadtname", "Land"]})[language];[j,"− +","+ −",c+" (A–Z)",g+" (A–Z)"].forEach((s,i)=>$("urut").options[i].textContent=s);$("urut").setAttribute("aria-label",j)}
-  $("cari").placeholder=T("cari");$("kaki").textContent=T("sumber")+": NASA · Live Cloud Maps (EUMETSAT) · Open-Meteo · GeoNames";
-  $("bahasa").value=language;writeStatus();renderCards();runSearch();
+  $("min").innerHTML=icon("remove");$("plus").innerHTML=icon("add");$("reset").innerHTML=icon("public")+" "+T("dunia");$("clear").innerHTML=icon("close");{const [j,z,c,g]=({"id": ["Urutkan berdasarkan", "Zona waktu", "Nama kota", "Negara"], "en": ["Sort by", "Time zone", "City name", "Country"], "zh": ["排序方式", "时区", "城市名称", "国家"], "es": ["Ordenar por", "Zona horaria", "Ciudad", "País"], "ar": ["ترتيب حسب", "المنطقة الزمنية", "اسم المدينة", "البلد"], "hi": ["क्रम", "समय क्षेत्र", "शहर का नाम", "देश"], "fr": ["Trier par", "Fuseau horaire", "Ville", "Pays"], "pt": ["Ordenar por", "Fuso horário", "Cidade", "País"], "ru": ["Сортировка", "Часовой пояс", "Город", "Страна"], "ja": ["並べ替え", "タイムゾーン", "都市名", "国"], "ko": ["정렬 기준", "시간대", "도시 이름", "국가"], "de": ["Sortieren nach", "Zeitzone", "Stadtname", "Land"]})[language];[j,"− +","+ −",c+" (A–Z)",g+" (A–Z)"].forEach((s,i)=>$("sort").options[i].textContent=s);$("sort").setAttribute("aria-label",j)}
+  $("search").placeholder=T("cari");$("footer").textContent=T("sumber")+": NASA · Live Cloud Maps (EUMETSAT) · Open-Meteo · GeoNames";
+  $("language").value=language;writeStatus();renderCards();runSearch();
 }
-for(const [b,v] of Object.entries(STRINGS))$("bahasa").add(new Option(v[0],b));
-$("bahasa").onchange=e=>setLanguage(e.target.value);
+for(const [b,v] of Object.entries(STRINGS))$("language").add(new Option(v[0],b));
+$("language").onchange=e=>setLanguage(e.target.value);
 let stored;try{stored=localStorage.getItem("jamdunia-lang")}catch(e){}
 setMode(initialMode);setLanguage(stored||"en");setInterval(tick,1000);start();
 
